@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Struktur Data Utama</title>
+<style>
+:root{color-scheme:dark;--bg:#11161c;--panel:#181f27;--line:#34404d;--ink:#f5f5ed;--muted:#b2bdc8;--lime:#d6ff78}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+button,a,input{touch-action:manipulation}
+:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+header{border-bottom:1px solid var(--line)}
+nav{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{font-weight:800}.brand span,nav>a:last-child{color:var(--lime)}
+.hero{padding:80px 0 72px;display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
+h1,h2,p{margin:0}h1{font-size:clamp(3rem,8vw,6rem);line-height:.94;letter-spacing:-.075em}h1 span{color:var(--lime)}
+h2{font-size:clamp(1.8rem,4vw,2.8rem);letter-spacing:-.045em;line-height:1.1}
+.hero p,.intro p{color:var(--muted);max-width:52ch;margin-top:18px}
+.cta,button{display:inline-block;border-radius:8px;border:1px solid var(--line);padding:9px 14px;background:#232d38;color:var(--ink);font-weight:700;cursor:pointer}
+.cta,.primary{background:var(--lime);color:#182007;border-color:var(--lime)}
+.cta{margin-top:24px;padding:11px 17px}
+button:not(:disabled):hover,.cta:hover{filter:brightness(1.15)}button:disabled{opacity:.45;cursor:default}
+.grid-bg{background-color:#151d25;background-image:radial-gradient(#3b4652 1px,transparent 1px);background-size:19px 19px}
+.cover{min-height:240px;border:1px solid var(--line);border-radius:18px;display:flex;align-items:center;justify-content:center;gap:8px;font:700 clamp(.85rem,2vw,1.3rem)/1 ui-monospace,monospace}
+.cover b{display:grid;place-items:center;width:clamp(43px,8vw,68px);aspect-ratio:1;background:#222e38;border:1px solid var(--line);border-radius:12px;animation:pulse 4.5s infinite}
+.cover b:nth-of-type(2){animation-delay:1.5s}.cover b:nth-of-type(3){animation-delay:3s}
+.cover span{color:var(--lime)}
+@keyframes pulse{0%,30%,100%{transform:translateY(0)}12%{transform:translateY(-8px);color:var(--lime);border-color:var(--lime)}}
+section{padding:0 0 68px}
+.catalog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.card{padding:17px 19px;border:1px solid var(--line);background:var(--panel);border-radius:12px}
+.card strong{display:block;margin-bottom:4px}.card p{color:var(--muted);font-size:.93rem}.selected{border-color:var(--lime)}.selected strong{color:var(--lime)}
+.lab{margin-top:22px;border:1px solid var(--line);border-radius:16px;background:var(--panel);overflow:hidden}
+.controls,.steps{display:flex;flex-wrap:wrap;align-items:end;gap:9px;padding:16px}
+label{display:grid;gap:4px;color:var(--muted);font-size:.88rem}
+input{width:112px;padding:8px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px}
+.stage{min-height:155px;overflow-x:auto;padding:24px 16px;display:flex;align-items:center}
+#diagram{display:flex;align-items:center;gap:9px;width:max-content;margin-inline:auto;font:700 .9rem ui-monospace,monospace}
+.node{flex:none;border:1px solid #627284;border-radius:10px;background:#222e38;display:flex;transition:transform .25s,background .25s,border-color .25s;overflow:hidden}
+.node span{padding:13px 10px}.node small{display:block;color:var(--muted);margin-bottom:4px}.node span+span{border-left:1px solid #627284}
+.node.active{background:#35451e;border-color:var(--lime);transform:translateY(-6px)}
+.node.found{border-color:var(--lime);background:#35451e}.node.removing{background:#542e37;border-color:#ffa6b3}
+.arrow{color:var(--lime);font-size:1.15rem;flex:none}.terminal{color:var(--muted)}
+.steps{align-items:center}.steps p{flex:1 1 250px;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:.9rem}
+@media(max-width:720px){.hero{grid-template-columns:1fr;padding:48px 0;gap:26px}.cover{min-height:160px}.catalog{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><nav class="wrap"><a class="brand" href="#"><span>↳</span> Struktur Data</a><a href="#linked-list">Simulasi Linked List</a></nav></header>
+<main class="wrap">
+<div class="hero">
+<div><h1>Struktur<br><span>Data Utama.</span></h1><p>Kenali cara data disusun, lalu ikuti perubahan hubungan antardata dalam simulasi Linked List.</p><a class="cta" href="#linked-list">Coba simulasi ↓</a></div>
+<div class="cover grid-bg" aria-hidden="true"><b>12</b><span>→</span><b>27</b><span>→</span><b>35</b><span>→ NULL</span></div>
+</div>
+<section aria-labelledby="catalog-title">
+<h2 id="catalog-title">Jenis struktur data</h2>
+<div class="catalog">
+<div class="card"><strong>Array</strong><p>Akses elemen berdasarkan indeks.</p></div>
+<a class="card selected" href="#linked-list"><strong>Linked List ↗</strong><p>Hubungkan setiap node ke node berikutnya.</p></a>
+<div class="card"><strong>Stack</strong><p>Elemen terakhir yang masuk keluar lebih dulu.</p></div>
+<div class="card"><strong>Queue</strong><p>Elemen pertama yang masuk keluar lebih dulu.</p></div>
+<div class="card"><strong>Tree</strong><p>Atur elemen dalam hierarki bercabang.</p></div>
+<div class="card"><strong>Graph</strong><p>Modelkan hubungan antarsimpul dengan sisi.</p></div>
+</div>
+</section>
+<section id="linked-list" aria-labelledby="lab-title">
+<div class="intro"><h2 id="lab-title">Simulasi Linked List</h2><p>Pada <em>singly linked list</em>, HEAD menunjuk ke node pertama. Setiap node menyimpan nilai dan referensi NEXT. NEXT pada node terakhir bernilai NULL.</p></div>
+<div class="lab">
+<div class="controls">
+<label>Nilai node <input id="value" type="number" min="-999" max="999" step="1" value="42"></label>
+<button class="primary" id="append">Tambah di akhir</button>
+<button id="search">Cari nilai</button>
+<button id="remove">Hapus nilai</button>
+<button id="reset">Atur ulang</button>
+</div>
+<div class="stage grid-bg" tabindex="0" aria-label="Diagram Linked List, dapat digulir ke samping"><div id="diagram"></div></div>
+<div class="steps"><button id="next" disabled>Langkah berikutnya</button><button id="play" disabled>Putar otomatis</button><p id="status" role="status">Pilih operasi untuk mulai. Pencarian dan penghapusan berhenti pada nilai pertama yang cocok.</p></div>
+</div>
+</section>
+</main>
+<footer><div class="wrap">Visualisasi Struktur Data</div></footer>
+<script>
+const byId = id => document.getElementById(id);
+const input = byId('value');
+const diagram = byId('diagram');
+const status = byId('status');
+const next = byId('next');
+const play = byId('play');
+const operations = ['append', 'search', 'remove'].map(byId);
+const initialValues = [12, 27, 35];
+let values = [...initialValues];
+let frames = [];
+let timer = null;
+
+function render(active = -1, state = '') {
+  diagram.innerHTML = '<span class="terminal">HEAD</span><span class="arrow" aria-hidden="true">→</span>';
+  values.forEach((value, index) => {
+    const node = document.createElement('div');
+    node.className = index === active ? 'node ' + state : 'node';
+    node.innerHTML = '<span><small>DATA</small>' + value + '</span><span><small>NEXT</small>•</span>';
+    diagram.append(node);
+    const arrow = document.createElement('span');
+    arrow.className = 'arrow';
+    arrow.setAttribute('aria-hidden', 'true');
+    arrow.textContent = '→';
+    diagram.append(arrow);
+  });
+  diagram.insertAdjacentHTML('beforeend', '<span class="terminal">NULL</span>');
+  const stage = diagram.parentElement;
+  const highlighted = diagram.querySelector('.active, .found, .removing');
+  if (highlighted) {
+    const nodeBounds = highlighted.getBoundingClientRect();
+    const stageBounds = stage.getBoundingClientRect();
+    if (nodeBounds.left < stageBounds.left || nodeBounds.right > stageBounds.right) {
+      stage.scrollLeft += nodeBounds.left - stageBounds.left - 16;
+    }
+  } else {
+    stage.scrollLeft = 0;
+  }
+}
+
+function syncControls() {
+  const busy = frames.length > 0;
+  if (!busy) {
+    clearInterval(timer);
+    timer = null;
+  }
+  input.disabled = busy;
+  operations.forEach(button => { button.disabled = busy; });
+  next.disabled = !busy || timer !== null;
+  play.disabled = !busy;
+  play.textContent = timer === null ? 'Putar otomatis' : 'Jeda';
+}
+
+function advance() {
+  const frame = frames.shift();
+  if (!frame) return;
+  if (frame.values) values = frame.values;
+  render(frame.index, frame.state);
+  status.textContent = frame.message;
+  syncControls();
+}
+
+function start(operation) {
+  const value = input.valueAsNumber;
+  if (!input.checkValidity() || !Number.isInteger(value)) {
+    status.textContent = 'Masukkan bilangan bulat antara −999 dan 999.';
+    input.focus();
+    return;
+  }
+  if (operation === 'append' && values.length >= 12) {
+    status.textContent = 'Simulasi menampung maksimal 12 node. Hapus satu node untuk menambah node baru.';
+    return;
+  }
+  const match = values.indexOf(value);
+  const limit = operation === 'append' || match === -1 ? values.length : match + 1;
+  frames = values.slice(0, limit).map((node, index) => ({
+    index,
+    state: 'active',
+    message: operation === 'append'
+      ? 'Kunjungi node ' + node + (index === values.length - 1 ? '. NEXT bernilai NULL.' : '. Ikuti NEXT.')
+      : 'Bandingkan nilai ' + value + ' dengan data ' + node + '.'
+  }));
+  if (operation === 'append') {
+    frames.push({
+      values: [...values, value], index: values.length, state: 'found',
+      message: values.length ? 'NEXT pada node terakhir kini menunjuk ke node ' + value + '.'
+        : 'HEAD kini menunjuk ke node baru ' + value + '.'
+    });
+  } else if (match === -1) {
+    frames.push({ message: 'Mencapai NULL. Nilai ' + value + ' tidak ditemukan.' });
+  } else if (operation === 'search') {
+    frames.push({ index: match, state: 'found', message: 'Nilai ' + value + ' ditemukan pada node ke-' + (match + 1) + '.' });
+  } else {
+    const updated = values.filter((_, index) => index !== match);
+    const target = match < updated.length ? 'node ' + updated[match] : 'NULL';
+    frames.push(
+      { index: match, state: 'removing', message: 'Tandai node pertama bernilai ' + value + ' untuk dihapus.' },
+      { values: updated, index: match < updated.length ? match : -1, state: 'found',
+        message: 'Node dihapus. ' + (match === 0 ? 'HEAD' : 'NEXT pada node sebelumnya') + ' kini menunjuk ke ' + target + '.' }
+    );
+  }
+  advance();
+}
+
+operations.forEach(button => button.addEventListener('click', () => start(button.id)));
+next.addEventListener('click', advance);
+play.addEventListener('click', () => {
+  if (timer !== null) {
+    clearInterval(timer);
+    timer = null;
+  } else {
+    timer = setInterval(advance, 950);
+  }
+  syncControls();
+});
+byId('reset').addEventListener('click', () => {
+  frames = [];
+  values = [...initialValues];
+  input.value = '42';
+  render();
+  status.textContent = 'Linked List kembali ke urutan awal.';
+  syncControls();
+});
+render();
+</script>
+</body>
+</html>
